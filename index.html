@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventify — Curated Experiences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================
+       CSS CUSTOM PROPERTIES
+    ============================ */
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #13131c;
+      --bg-elevated: #1a1a28;
+      --border: rgba(255,255,255,0.08);
+      --border-accent: rgba(255,180,50,0.3);
+      --text-primary: #f0ede8;
+      --text-secondary: #9b97a8;
+      --text-muted: #5a5770;
+      --accent: #f5b830;
+      --accent-dim: rgba(245,184,48,0.12);
+      --accent-hover: #ffd060;
+      --danger: #e05260;
+      --danger-dim: rgba(224,82,96,0.12);
+      --success: #4ecb8e;
+      --success-dim: rgba(78,203,142,0.12);
+      --tag-conf: #7c6af5;
+      --tag-workshop: #f57c4e;
+      --tag-party: #e05260;
+      --tag-music: #4ecb8e;
+      --tag-sports: #4eb8f5;
+      --tag-art: #c27cf5;
+      --tag-food: #f5d44e;
+      --tag-tech: #4ef5d4;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.7);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="light"] {
+      --bg: #f5f2ee;
+      --bg-card: #ffffff;
+      --bg-elevated: #ede9e3;
+      --border: rgba(0,0,0,0.08);
+      --border-accent: rgba(180,120,0,0.25);
+      --text-primary: #1a1520;
+      --text-secondary: #5a5066;
+      --text-muted: #a09ab0;
+      --accent: #c4900a;
+      --accent-dim: rgba(196,144,10,0.1);
+      --accent-hover: #d4a020;
+      --danger: #c0394a;
+      --danger-dim: rgba(192,57,74,0.08);
+      --success: #2a8f5e;
+      --success-dim: rgba(42,143,94,0.08);
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.1);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.15);
+    }
+
+    /* ============================
+       RESET & BASE
+    ============================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    input, textarea, select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+
+    /* ============================
+       SCROLLBAR
+    ============================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+    /* ============================
+       GRAIN OVERLAY
+    ============================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+      z-index: 9999;
+    }
+
+    /* ============================
+       UTILITY CLASSES
+    ============================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 100px;
+      font-family: 'DM Mono', monospace;
+    }
+    .fade-in { animation: fadeIn 0.5s ease both; }
+    .slide-up { animation: slideUp 0.45s cubic-bezier(0.4,0,0.2,1) both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============================
+       NAVIGATION
+    ============================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px) saturate(1.5);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    [data-theme="light"] .nav { background: rgba(245,242,238,0.9); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 24px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -0.02em; white-space: nowrap;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--accent); font-style: italic; }
+    .nav-links {
+      display: flex; gap: 4px; list-style: none;
+      align-items: center;
+    }
+    .nav-links button {
+      background: none; border: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem; font-weight: 500;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links button:hover, .nav-links button.active {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+    .nav-links button.active { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn-theme {
+      width: 40px; height: 40px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 50%; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .btn-theme:hover { color: var(--accent); border-color: var(--border-accent); }
+    .btn-add-nav {
+      background: var(--accent); color: #000;
+      border: none; font-weight: 600; font-size: 0.88rem;
+      padding: 9px 18px; border-radius: 100px;
+      display: flex; align-items: center; gap: 6px;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .btn-add-nav:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 8px; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-primary); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0; z-index: 999;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu button {
+      background: none; border: none;
+      color: var(--text-secondary);
+      font-size: 1rem; font-weight: 500;
+      padding: 12px 0; text-align: left;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-menu button:hover, .mobile-menu button.active { color: var(--accent); }
+    .mobile-menu button:last-child { border-bottom: none; }
+
+    /* ============================
+       PAGES
+    ============================ */
+    .page { display: none; padding-top: 68px; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ============================
+       HERO SECTION
+    ============================ */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 90px 0 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(245,184,48,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 60% at 20% 80%, rgba(124,106,245,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); display: flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--accent);
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em; margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--text-secondary);
+      max-width: 480px; line-height: 1.7; margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #000;
+      border: none; font-weight: 700; font-size: 0.95rem;
+      padding: 14px 28px; border-radius: 100px;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,184,48,0.3); }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-primary); font-weight: 500; font-size: 0.95rem;
+      padding: 14px 28px; border-radius: 100px;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--border-accent); color: var(--accent); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--text-primary);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    /* ============================
+       SEARCH BAR
+    ============================ */
+    .search-section { padding: 24px 0 0; }
+    .search-wrap {
+      display: flex; gap: 12px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      position: relative; flex: 1; min-width: 240px;
+    }
+    .search-icon {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 1rem; pointer-events: none;
+    }
+    .search-input {
+      width: 100%; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 12px 16px 12px 44px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .filter-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 18px;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239b97a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    .filter-select:focus { border-color: var(--border-accent); }
+
+    /* ============================
+       SECTION HEADERS
+    ============================ */
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 32px; gap: 16px; flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700; color: var(--text-primary);
+    }
+    .section-sub {
+      font-size: 0.88rem; color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+    }
+    .section { padding: 64px 0; }
+    .section-divider {
+      border: none; height: 1px;
+      background: var(--border); margin: 0;
+    }
+
+    /* ============================
+       EVENT CARDS
+    ============================ */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .events-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-md);
+    }
+    .event-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .card-image {
+      width: 100%; height: 180px;
+      object-fit: cover; display: block;
+      background: var(--bg-elevated);
+    }
+    .card-image-placeholder {
+      width: 100%; height: 180px;
+      background: var(--bg-elevated);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .card-image-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.03) 100%);
+    }
+    .card-body { padding: 20px; }
+    .card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .card-title {
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 8px;
+      line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-location {
+      font-size: 0.84rem; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 5px; margin-bottom: 12px;
+    }
+    .card-description {
+      font-size: 0.86rem; color: var(--text-muted);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      line-height: 1.6; margin-bottom: 14px;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .card-actions { display: flex; gap: 6px; }
+    .btn-icon {
+      width: 34px; height: 34px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; transition: all var(--transition);
+    }
+    .btn-icon:hover { color: var(--accent); border-color: var(--border-accent); }
+    .btn-icon.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-dim); }
+
+    /* List view card */
+    .events-grid.list-view .event-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+    }
+    .events-grid.list-view .card-image,
+    .events-grid.list-view .card-image-placeholder {
+      height: 100%; min-height: 140px;
+      border-radius: 0;
+    }
+
+    /* ============================
+       CATEGORY BADGES
+    ============================ */
+    .badge-conference { background: rgba(124,106,245,0.15); color: var(--tag-conf); }
+    .badge-workshop   { background: rgba(245,124,78,0.15);  color: var(--tag-workshop); }
+    .badge-party      { background: rgba(224,82,96,0.15);   color: var(--tag-party); }
+    .badge-music      { background: rgba(78,203,142,0.15);  color: var(--tag-music); }
+    .badge-sports     { background: rgba(78,184,245,0.15);  color: var(--tag-sports); }
+    .badge-art        { background: rgba(194,124,245,0.15); color: var(--tag-art); }
+    .badge-food       { background: rgba(245,212,78,0.15);  color: var(--tag-food); }
+    .badge-tech       { background: rgba(78,245,212,0.15);  color: var(--tag-tech); }
+
+    /* ============================
+       CATEGORY EMOJIS
+    ============================ */
+    .cat-conference { background: linear-gradient(135deg, #3a2da0, #7c6af5); }
+    .cat-workshop   { background: linear-gradient(135deg, #a03020, #f57c4e); }
+    .cat-party      { background: linear-gradient(135deg, #a02030, #e05260); }
+    .cat-music      { background: linear-gradient(135deg, #1a6a40, #4ecb8e); }
+    .cat-sports     { background: linear-gradient(135deg, #1a5080, #4eb8f5); }
+    .cat-art        { background: linear-gradient(135deg, #5a1a80, #c27cf5); }
+    .cat-food       { background: linear-gradient(135deg, #806010, #f5d44e); }
+    .cat-tech       { background: linear-gradient(135deg, #106060, #4ef5d4); }
+
+    /* ============================
+       VIEW TOGGLE
+    ============================ */
+    .view-toggle { display: flex; gap: 4px; }
+    .btn-view {
+      width: 34px; height: 34px; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--text-muted); font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .btn-view.active, .btn-view:hover {
+      color: var(--accent); border-color: var(--border-accent);
+      background: var(--accent-dim);
+    }
+
+    /* ============================
+       PAGINATION
+    ============================ */
+    .pagination {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; margin-top: 48px;
+    }
+    .page-btn {
+      min-width: 38px; height: 38px; padding: 0 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-secondary);
+      font-size: 0.88rem; font-family: 'DM Mono', monospace;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--border-accent); color: var(--accent); }
+    .page-btn.active {
+      background: var(--accent); color: #000;
+      border-color: var(--accent); font-weight: 700;
+    }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* ============================
+       EMPTY STATE
+    ============================ */
+    .empty-state {
+      text-align: center; padding: 80px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .empty-icon { font-size: 4rem; opacity: 0.4; }
+    .empty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--text-secondary);
+    }
+    .empty-sub { font-size: 0.9rem; color: var(--text-muted); max-width: 320px; }
+
+    /* ============================
+       MODAL
+    ============================ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%; max-width: 640px; max-height: 90vh;
+      overflow-y: auto; position: relative;
+      transform: scale(0.95) translateY(16px);
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+    .modal-header {
+      padding: 28px 28px 0;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-title {
+      font-size: 1.5rem; font-weight: 700;
+    }
+    .modal-close {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 50%; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; transition: all var(--transition);
+    }
+    .modal-close:hover { color: var(--danger); border-color: var(--danger); }
+    .modal-body { padding: 24px 28px 28px; }
+
+    /* ============================
+       FORM
+    ============================ */
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .form-group {
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--text-secondary); letter-spacing: 0.04em;
+    }
+    .form-label .req { color: var(--danger); }
+    .form-control {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .form-control::placeholder { color: var(--text-muted); }
+    .form-control:focus {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .form-control.error { border-color: var(--danger); }
+    .form-control.error:focus { box-shadow: 0 0 0 3px var(--danger-dim); }
+    textarea.form-control { resize: vertical; min-height: 90px; }
+    select.form-control { cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239b97a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; }
+    .form-error { font-size: 0.78rem; color: var(--danger); display: flex; align-items: center; gap: 4px; }
+    .form-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .file-upload {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px; text-align: center;
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer; position: relative;
+    }
+    .file-upload:hover { border-color: var(--border-accent); background: var(--accent-dim); }
+    .file-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+    .file-upload-icon { font-size: 2rem; margin-bottom: 8px; }
+    .file-upload-text { font-size: 0.85rem; color: var(--text-secondary); }
+    .file-upload-preview {
+      width: 100%; height: 140px; object-fit: cover;
+      border-radius: var(--radius-sm); margin-top: 12px; display: none;
+    }
+    .form-actions {
+      display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .btn-cancel {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 0.92rem; font-weight: 500;
+      padding: 11px 20px; border-radius: 100px;
+      transition: all var(--transition);
+    }
+    .btn-cancel:hover { border-color: var(--border-accent); color: var(--text-primary); }
+    .btn-save {
+      background: var(--accent); border: none;
+      color: #000; font-size: 0.92rem; font-weight: 700;
+      padding: 11px 24px; border-radius: 100px;
+      display: flex; align-items: center; gap: 7px;
+      transition: all var(--transition);
+    }
+    .btn-save:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* ============================
+       EVENT DETAIL (MODAL VIEW)
+    ============================ */
+    .detail-image {
+      width: 100%; height: 280px;
+      object-fit: cover; display: block;
+    }
+    .detail-image-placeholder {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .detail-body { padding: 28px; }
+    .detail-meta-row {
+      display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;
+    }
+    .detail-meta-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; color: var(--text-secondary);
+    }
+    .detail-meta-item strong { color: var(--text-primary); font-weight: 600; }
+    .detail-description {
+      font-size: 0.95rem; color: var(--text-secondary);
+      line-height: 1.8; margin: 20px 0;
+    }
+    .detail-actions {
+      display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .btn-edit {
+      background: var(--accent-dim); border: 1px solid var(--border-accent);
+      color: var(--accent); font-weight: 600; font-size: 0.9rem;
+      padding: 10px 20px; border-radius: 100px;
+      display: flex; align-items: center; gap: 7px;
+      transition: all var(--transition);
+    }
+    .btn-edit:hover { background: var(--accent); color: #000; }
+    .btn-delete {
+      background: var(--danger-dim); border: 1px solid rgba(224,82,96,0.3);
+      color: var(--danger); font-weight: 600; font-size: 0.9rem;
+      padding: 10px 20px; border-radius: 100px;
+      display: flex; align-items: center; gap: 7px;
+      transition: all var(--transition);
+    }
+    .btn-delete:hover { background: var(--danger); color: #fff; }
+
+    /* ============================
+       CONFIRM DIALOG
+    ============================ */
+    .confirm-dialog {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px;
+      max-width: 380px; width: 100%; text-align: center;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95) translateY(16px);
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+    .modal-overlay.open .confirm-dialog { transform: scale(1) translateY(0); }
+    .confirm-icon { font-size: 3rem; margin-bottom: 16px; }
+    .confirm-title { font-size: 1.3rem; margin-bottom: 8px; }
+    .confirm-sub { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
+    .confirm-btns { display: flex; gap: 10px; justify-content: center; }
+
+    /* ============================
+       TOAST
+    ============================ */
+    .toast-container {
+      position: fixed; top: 84px; right: 20px; z-index: 3000;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text-primary);
+      box-shadow: var(--shadow-md); min-width: 240px; max-width: 340px;
+      animation: toastIn 0.3s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    .toast.removing { animation: toastOut 0.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+    .toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .toast-text { flex: 1; line-height: 1.4; }
+    .toast.success { border-color: var(--success); }
+    .toast.success .toast-icon { color: var(--success); }
+    .toast.error { border-color: var(--danger); }
+    .toast.error .toast-icon { color: var(--danger); }
+    .toast.info { border-color: var(--accent); }
+    .toast.info .toast-icon { color: var(--accent); }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+
+    /* ============================
+       LOADING SPINNER
+    ============================ */
+    .loading-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px; flex-direction: column; gap: 16px;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .loading-text { font-size: 0.88rem; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+    /* ============================
+       SKELETON LOADER
+    ============================ */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-card) 50%, var(--bg-elevated) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius-sm);
+    }
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .skeleton-image { height: 180px; }
+    .skeleton-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .skeleton-line { height: 14px; }
+    .skeleton-line.short { width: 60%; }
+    .skeleton-line.medium { width: 80%; }
+
+    /* ============================
+       FEATURED SECTION
+    ============================ */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    .featured-large {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      cursor: pointer; position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+      min-height: 340px;
+      display: flex; flex-direction: column;
+    }
+    .featured-large:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .featured-large-image {
+      width: 100%; flex: 1;
+      min-height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .featured-large-body { padding: 24px; }
+    .featured-small-stack { display: flex; flex-direction: column; gap: 16px; }
+    .featured-small {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px;
+      display: flex; gap: 14px; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      align-items: flex-start;
+    }
+    .featured-small:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .featured-small-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .featured-small-info { flex: 1; min-width: 0; }
+    .featured-small-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 4px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .featured-small-meta { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ============================
+       CATEGORY PILLS (HOMEPAGE)
+    ============================ */
+    .category-row {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .category-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 8px 16px;
+      font-size: 0.83rem; font-weight: 500; color: var(--text-secondary);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .category-pill:hover, .category-pill.active {
+      border-color: var(--border-accent);
+      color: var(--accent); background: var(--accent-dim);
+    }
+
+    /* ============================
+       ABOUT PAGE
+    ============================ */
+    .about-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px; margin-bottom: 32px;
+      position: relative; overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute; right: -40px; top: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,184,48,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .about-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
+    }
+    .about-card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .about-card-title {
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .about-card-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+    /* ============================
+       FOOTER
+    ============================ */
+    .footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 56px 0 32px;
+      margin-top: 80px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900;
+      margin-bottom: 12px; display: block;
+    }
+    .footer-logo span { color: var(--accent); font-style: italic; }
+    .footer-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; max-width: 260px; }
+    .footer-col-title {
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-secondary); margin-bottom: 16px;
+      font-family: 'DM Mono', monospace;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links button {
+      background: none; border: none;
+      font-size: 0.88rem; color: var(--text-muted);
+      padding: 0; text-align: left;
+      transition: color var(--transition); cursor: pointer;
+    }
+    .footer-links button:hover { color: var(--accent); }
+    .social-links { display: flex; gap: 8px; margin-top: 16px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: all var(--transition);
+    }
+    .social-btn:hover { color: var(--accent); border-color: var(--border-accent); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 24px; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted); }
+    .footer-copy span { color: var(--accent); }
+
+    /* ============================
+       CONTACT INFO CARD
+    ============================ */
+    .contact-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text-secondary);
+    }
+
+    /* ============================
+       HIGH CONTRAST MODE
+    ============================ */
+    @media (prefers-contrast: high) {
+      :root { --border: rgba(255,255,255,0.3); --text-secondary: #d0ccd8; --text-muted: #a09ab0; }
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-small-stack { flex-direction: row; overflow-x: auto; }
+      .featured-small { min-width: 240px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-add-nav { display: none; }
+      .events-grid { grid-template-columns: 1fr; }
+      .events-grid.list-view .event-card { grid-template-columns: 1fr; }
+      .events-grid.list-view .card-image,
+      .events-grid.list-view .card-image-placeholder { height: 160px; border-radius: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .detail-meta-row { gap: 12px; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 60px 0 48px; }
+      .hero-stats { gap: 24px; }
+      .section { padding: 48px 0; }
+      .modal-header { padding: 20px 20px 0; }
+      .modal-body { padding: 20px; }
+    }
+
+    /* ============================
+       ACCESSIBILITY
+    ============================ */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute; top: -100px; left: 16px;
+      background: var(--accent); color: #000;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      font-weight: 700; z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* ============================
+       DATE CHIP
+    ============================ */
+    .date-chip {
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--accent-dim); border: 1px solid var(--border-accent);
+      border-radius: var(--radius-sm); padding: 6px 10px; flex-shrink: 0;
+      min-width: 44px;
+    }
+    .date-chip-day {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 900; color: var(--accent);
+      line-height: 1;
+    }
+    .date-chip-month {
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ============================
+       COUNTER ANIMATION
+    ============================ */
+    .count-up { transition: all 0.6s; }
+
+  </style>
+</head>
+<body>
+
+<!-- Skip Link for Accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Navigation -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="navigate('home')" aria-label="Eventify Home">
+        Event<span>ify</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><button onclick="navigate('home')" id="nav-home" class="active" aria-current="page">Home</button></li>
+        <li><button onclick="navigate('events')" id="nav-events">Events</button></li>
+        <li><button onclick="navigate('about')" id="nav-about">About</button></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle dark/light mode" title="Toggle theme">🌙</button>
+        <button class="btn-add-nav" onclick="openAddModal()" aria-label="Add new event">
+          + Add Event
+        </button>
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" id="hamburgerBtn">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="menu">
+  <button onclick="navigate('home');closeMobileMenu()" id="mob-home" role="menuitem">🏠 Home</button>
+  <button onclick="navigate('events');closeMobileMenu()" id="mob-events" role="menuitem">📅 All Events</button>
+  <button onclick="navigate('about');closeMobileMenu()" id="mob-about" role="menuitem">ℹ️ About</button>
+  <button onclick="openAddModal();closeMobileMenu()" role="menuitem" style="color:var(--accent)">+ Add New Event</button>
+</div>
+
+<!-- ======================== -->
+<!-- HOME PAGE -->
+<!-- ======================== -->
+<main id="main-content">
+<section class="page active" id="page-home" aria-label="Home page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        Your next great<br>
+        experience <em>awaits</em>
+      </h1>
+      <p class="hero-subtitle">
+        Find, manage, and create events that matter. From intimate workshops to grand conferences — all in one beautiful place.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('events')" aria-label="Browse all events">
+          Browse Events →
+        </button>
+        <button class="btn-outline" onclick="openAddModal()" aria-label="Create a new event">
+          + Create Event
+        </button>
+      </div>
+      <div class="hero-stats" id="heroStats" aria-label="Site statistics">
+        <div class="stat-item">
+          <span class="stat-number count-up" id="statEvents">0</span>
+          <span class="stat-label">Total Events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number count-up" id="statUpcoming">0</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="statCategories">8</span>
+          <span class="stat-label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="container search-section">
+    <div class="search-wrap">
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="search-input" id="homeSearch"
+          placeholder="Search events by name, date, or category…"
+          aria-label="Search events"
+          oninput="handleHomeSearch()" />
+      </div>
+      <select class="filter-select" id="homeCategoryFilter" onchange="handleHomeSearch()" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="conference">Conference</option>
+        <option value="workshop">Workshop</option>
+        <option value="party">Party</option>
+        <option value="music">Music</option>
+        <option value="sports">Sports</option>
+        <option value="art">Art</option>
+        <option value="food">Food & Drink</option>
+        <option value="tech">Tech</option>
+      </select>
+      <select class="filter-select" id="homeSortFilter" onchange="handleHomeSearch()" aria-label="Sort events">
+        <option value="date-asc">Date ↑</option>
+        <option value="date-desc">Date ↓</option>
+        <option value="name-asc">Name A-Z</option>
+        <option value="name-desc">Name Z-A</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Home search results (when searching) -->
+  <div id="homeSearchResults" style="display:none">
+    <div class="container" style="padding-top:40px">
+      <div class="section-header">
+        <h2 class="section-title">Search Results</h2>
+        <span class="section-sub" id="searchCount"></span>
+      </div>
+      <div class="events-grid" id="homeSearchGrid"></div>
+      <div id="homeSearchEmpty"></div>
+    </div>
+  </div>
+
+  <!-- Featured Events -->
+  <div id="homeFeatured">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Events</h2>
+          <button class="section-sub" onclick="navigate('events')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-family:'DM Mono',monospace;font-size:.8rem;">View all →</button>
+        </div>
+        <div id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Category Quick Filter -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Browse by Category</h2>
+        </div>
+        <div class="category-row" id="categoryRow" role="list" aria-label="Event categories"></div>
+        <div class="events-grid" id="categoryEvents"></div>
+        <div id="categoryEmpty"></div>
+      </div>
+    </section>
+  </div>
+
+</section>
+
+<!-- ======================== -->
+<!-- EVENTS PAGE -->
+<!-- ======================== -->
+<section class="page" id="page-events" aria-label="Events listing page">
+  <div class="container" style="padding-top:40px">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title" style="font-size:2rem">All Events</h1>
+        <p style="font-size:.88rem;color:var(--text-muted);margin-top:4px" id="eventsCount"></p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="view-toggle" role="group" aria-label="View toggle">
+          <button class="btn-view active" id="btnGrid" onclick="setView('grid')" aria-label="Grid view" title="Grid view">⊞</button>
+          <button class="btn-view" id="btnList" onclick="setView('list')" aria-label="List view" title="List view">☰</button>
+        </div>
+        <button class="btn-primary" onclick="openAddModal()" style="font-size:.85rem;padding:9px 18px" aria-label="Add event">+ Add Event</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="search-wrap" style="margin-bottom:32px">
+      <div class="search-input-wrap" style="max-width:380px">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="search-input" id="eventsSearch"
+          placeholder="Search events…" aria-label="Search events"
+          oninput="renderEventsPage()" />
+      </div>
+      <select class="filter-select" id="eventsCategoryFilter" onchange="renderEventsPage()" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="conference">Conference</option>
+        <option value="workshop">Workshop</option>
+        <option value="party">Party</option>
+        <option value="music">Music</option>
+        <option value="sports">Sports</option>
+        <option value="art">Art</option>
+        <option value="food">Food & Drink</option>
+        <option value="tech">Tech</option>
+      </select>
+      <select class="filter-select" id="eventsSortFilter" onchange="renderEventsPage()" aria-label="Sort events">
+        <option value="date-asc">Date ↑</option>
+        <option value="date-desc">Date ↓</option>
+        <option value="name-asc">A-Z</option>
+        <option value="name-desc">Z-A</option>
+      </select>
+      <input type="date" class="filter-select" id="eventsDateFilter" onchange="renderEventsPage()" aria-label="Filter by date" style="padding-right:14px" />
+    </div>
+
+    <div id="eventsGrid"></div>
+    <div id="eventsEmpty"></div>
+    <div id="eventsPagination" class="pagination" role="navigation" aria-label="Pagination"></div>
+  </div>
+</section>
+
+<!-- ======================== -->
+<!-- ABOUT PAGE -->
+<!-- ======================== -->
+<section class="page" id="page-about" aria-label="About page">
+  <div class="container" style="padding-top:48px;padding-bottom:80px">
+    <div class="about-hero">
+      <div class="hero-eyebrow" style="margin-bottom:16px">About Us</div>
+      <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.5rem);margin-bottom:16px">
+        We make events <em>unforgettable</em>
+      </h1>
+      <p style="font-size:1rem;color:var(--text-secondary);max-width:560px;line-height:1.8">
+        Eventify is your all-in-one event management companion. Create, discover, and manage events with ease. Whether it's a cozy workshop or a city-wide festival — we've got you covered.
+      </p>
+    </div>
+
+    <div class="section-header" style="margin-top:48px">
+      <h2 class="section-title">Why Eventify?</h2>
+    </div>
+    <div class="about-grid" style="margin-bottom:48px">
+      <div class="about-card">
+        <div class="about-card-icon">⚡</div>
+        <h3 class="about-card-title">Blazing Fast</h3>
+        <p class="about-card-text">Built with pure vanilla technologies for maximum performance. No heavy frameworks, no bloat — just lightning-fast interactions.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎨</div>
+        <h3 class="about-card-title">Beautiful Design</h3>
+        <p class="about-card-text">A carefully crafted editorial design system with dark/light modes, smooth animations, and meticulous attention to typography.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📱</div>
+        <h3 class="about-card-title">Mobile First</h3>
+        <p class="about-card-text">Fully responsive across all devices. Create and browse events on your phone, tablet, or desktop with the same great experience.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">♿</div>
+        <h3 class="about-card-title">Accessible</h3>
+        <p class="about-card-text">Built with accessibility in mind — keyboard navigation, screen reader support, ARIA labels, skip links, and high-contrast support.</p>
+      </div>
+    </div>
+
+    <hr class="section-divider" style="margin-bottom:48px" />
+
+    <div class="section-header">
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+    <div class="contact-card">
+      <div class="contact-item">📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8de5e8e1e1e2cde8fbe8e3f9e4ebf4a3ecfdfd">[email&#160;protected]</a></div>
+      <div class="contact-item">📞 <strong>Phone:</strong> +1 (555) 012-3456</div>
+      <div class="contact-item">📍 <strong>Address:</strong> 123 Event Lane, San Francisco, CA 94102</div>
+      <div class="contact-item">🕐 <strong>Hours:</strong> Mon–Fri, 9am–6pm PST</div>
+    </div>
+    <div class="social-links" style="margin-top:16px">
+      <button class="social-btn" aria-label="Twitter">𝕏</button>
+      <button class="social-btn" aria-label="Instagram">📷</button>
+      <button class="social-btn" aria-label="LinkedIn">in</button>
+      <button class="social-btn" aria-label="Facebook">f</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">Event<span>ify</span></span>
+        <p class="footer-desc">Your curated event management platform. Discover, create, and celebrate experiences that matter.</p>
+        <div class="social-links" style="margin-top:20px">
+          <button class="social-btn" aria-label="Twitter">𝕏</button>
+          <button class="social-btn" aria-label="Instagram">📷</button>
+          <button class="social-btn" aria-label="LinkedIn">in</button>
+          <button class="social-btn" aria-label="Facebook">f</button>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <ul class="footer-links">
+          <li><button onclick="navigate('home')">Home</button></li>
+          <li><button onclick="navigate('events')">All Events</button></li>
+          <li><button onclick="navigate('about')">About</button></li>
+          <li><button onclick="openAddModal()">Add Event</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Categories</p>
+        <ul class="footer-links">
+          <li><button onclick="navigate('events');setCategory('conference')">Conferences</button></li>
+          <li><button onclick="navigate('events');setCategory('workshop')">Workshops</button></li>
+          <li><button onclick="navigate('events');setCategory('music')">Music</button></li>
+          <li><button onclick="navigate('events');setCategory('sports')">Sports</button></li>
+          <li><button onclick="navigate('events');setCategory('art')">Art</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <ul class="footer-links" style="gap:10px">
+          <li style="font-size:.84rem;color:var(--text-muted)">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="39515c555556795c4f5c574d505f4017584949">[email&#160;protected]</a></li>
+          <li style="font-size:.84rem;color:var(--text-muted)">📞 +1 (555) 012-3456</li>
+          <li style="font-size:.84rem;color:var(--text-muted)">📍 San Francisco, CA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 <span>Eventify</span> — Crafted with ♥</span>
+      <span class="footer-copy" style="font-family:'DM Mono',monospace;font-size:.75rem">Pure HTML · CSS · JavaScript</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================== -->
+<!-- ADD/EDIT EVENT MODAL -->
+<!-- ======================== -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleOverlayClick(event)">
+  <div class="modal" id="eventModal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Add New Event</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="eventForm" onsubmit="handleFormSubmit(event)" novalidate>
+        <div class="form-grid">
+          <!-- Title -->
+          <div class="form-group full">
+            <label class="form-label" for="fieldTitle">Event Title <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fieldTitle" class="form-control"
+              placeholder="e.g. Annual Tech Summit 2024"
+              aria-required="true" maxlength="120" />
+            <span class="form-error" id="errTitle" role="alert" aria-live="polite" style="display:none">⚠ Title is required</span>
+          </div>
+          <!-- Category -->
+          <div class="form-group">
+            <label class="form-label" for="fieldCategory">Category <span class="req" aria-hidden="true">*</span></label>
+            <select id="fieldCategory" class="form-control" aria-required="true">
+              <option value="">Select category…</option>
+              <option value="conference">Conference</option>
+              <option value="workshop">Workshop</option>
+              <option value="party">Party</option>
+              <option value="music">Music</option>
+              <option value="sports">Sports</option>
+              <option value="art">Art</option>
+              <option value="food">Food & Drink</option>
+              <option value="tech">Tech</option>
+            </select>
+            <span class="form-error" id="errCategory" role="alert" aria-live="polite" style="display:none">⚠ Category is required</span>
+          </div>
+          <!-- Location -->
+          <div class="form-group">
+            <label class="form-label" for="fieldLocation">Location <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fieldLocation" class="form-control"
+              placeholder="e.g. Grand Ballroom, NYC"
+              aria-required="true" maxlength="100" />
+            <span class="form-error" id="errLocation" role="alert" aria-live="polite" style="display:none">⚠ Location is required</span>
+          </div>
+          <!-- Coordinator Name -->
+          <div class="form-group">
+            <label class="form-label" for="fieldCoordinator">Coordinator Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fieldCoordinator" class="form-control"
+              placeholder="e.g. John Doe"
+              aria-required="true" maxlength="100" />
+            <span class="form-error" id="errCoordinator" role="alert" aria-live="polite" style="display:none">⚠ Coordinator name is required</span>
+          </div>
+          <!-- Coordinator Phone -->
+          <div class="form-group">
+            <label class="form-label" for="fieldPhone">Coordinator Phone <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="fieldPhone" class="form-control"
+              placeholder="e.g. +1 (555) 123-4567"
+              aria-required="true" maxlength="20" />
+            <span class="form-error" id="errPhone" role="alert" aria-live="polite" style="display:none">⚠ Phone number is required</span>
+          </div>
+          <!-- Date -->
+          <div class="form-group">
+            <label class="form-label" for="fieldDate">Date <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="fieldDate" class="form-control" aria-required="true" />
+            <span class="form-error" id="errDate" role="alert" aria-live="polite" style="display:none">⚠ Date is required and must be today or future</span>
+          </div>
+          <!-- Time -->
+          <div class="form-group">
+            <label class="form-label" for="fieldTime">Time <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="fieldTime" class="form-control" aria-required="true" />
+            <span class="form-error" id="errTime" role="alert" aria-live="polite" style="display:none">⚠ Time is required</span>
+          </div>
+          <!-- Description -->
+          <div class="form-group full">
+            <label class="form-label" for="fieldDescription">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="fieldDescription" class="form-control"
+              placeholder="Describe your event — what to expect, who should attend…"
+              rows="4" aria-required="true" maxlength="1000"></textarea>
+            <span class="form-error" id="errDescription" role="alert" aria-live="polite" style="display:none">⚠ Description is required</span>
+            <span class="form-hint" id="descCount">0 / 1000 characters</span>
+          </div>
+          <!-- Image Upload -->
+          <div class="form-group full">
+            <label class="form-label">Event Image <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+            <div class="file-upload" id="fileUploadZone" role="button" tabindex="0" aria-label="Upload event image">
+              <input type="file" id="fieldImage" accept="image/*" onchange="handleImageUpload(event)" aria-label="Upload image file" />
+              <div id="uploadPlaceholder">
+                <div class="file-upload-icon">🖼️</div>
+                <div class="file-upload-text">Click to upload or drag & drop<br><small style="color:var(--text-muted)">PNG, JPG, GIF up to 5MB</small></div>
+              </div>
+              <img id="imagePreview" class="file-upload-preview" alt="Event image preview" />
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-save" id="btnSave">
+            <span id="btnSaveText">Save Event</span>
+            <span id="btnSaveIcon">✓</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT DETAIL MODAL -->
+<div class="modal-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle" onclick="handleDetailOverlayClick(event)">
+  <div class="modal" id="detailModal" style="max-width:700px">
+    <div class="modal-header" style="padding-top:0;padding-left:0;padding-right:0;margin-bottom:0">
+      <div id="detailImageWrap" style="width:100%;border-radius:var(--radius-lg) var(--radius-lg) 0 0;overflow:hidden"></div>
+    </div>
+    <div style="padding:8px 28px 0;display:flex;justify-content:flex-end">
+      <button class="modal-close" onclick="closeDetailModal()" aria-label="Close event detail" style="position:relative;margin-top:-20px;z-index:10">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE DIALOG -->
+<div class="modal-overlay" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" onclick="handleConfirmOverlayClick(event)">
+  <div class="confirm-dialog">
+    <div class="confirm-icon" aria-hidden="true">🗑️</div>
+    <h2 class="confirm-title" id="confirmTitle">Delete Event?</h2>
+    <p class="confirm-sub">This action cannot be undone. The event will be permanently removed.</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirmModal()">Keep It</button>
+      <button class="btn-delete" onclick="confirmDeleteEvent()" id="btnConfirmDelete">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ==================================================
+// DATA & STORAGE
+// ==================================================
+const STORAGE_KEY = 'eventify_events_v2';
+let events = [];
+let editingId = null;
+let deletingId = null;
+let currentPage = 1;
+const EVENTS_PER_PAGE = 9;
+let currentView = 'grid';
+let activeCategoryFilter = '';
+let imageDataUrl = null;
+
+const CATEGORY_EMOJIS = {
+  conference: '🎤', workshop: '🛠️', party: '🎉', music: '🎵',
+  sports: '⚽', art: '🎨', food: '🍽️', tech: '💻'
+};
+
+const SAMPLE_EVENTS = [
+  { id: uid(), title: 'Web3 Developer Summit', category: 'conference', date: futureDate(7), time: '09:00', location: 'Moscone Center, San Francisco', description: 'Join thousands of developers exploring the frontier of decentralized applications, blockchain technology, and the open web. Featuring 50+ speakers and interactive workshops.', coordinator: 'Sarah Chen', phone: '+1 (415) 555-0123', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Midnight Jazz & Blues Night', category: 'music', date: futureDate(3), time: '20:00', location: 'Blue Note, New York', description: 'An intimate evening of live jazz and blues with some of the city\'s finest musicians. Limited seating — arrive early for the best spots.', coordinator: 'Marcus Johnson', phone: '+1 (212) 555-0456', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Modern Ceramics Workshop', category: 'workshop', date: futureDate(10), time: '13:00', location: 'The Clay Studio, Philadelphia', description: 'Hands-on wheel-throwing and hand-building session for beginners and intermediates. All materials provided. Take home your own fired creation!', coordinator: 'Emily Rodriguez', phone: '+1 (267) 555-0789', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Neon Rooftop Party', category: 'party', date: futureDate(5), time: '21:00', location: '230 Fifth Rooftop, NYC', description: 'The hottest rooftop party of the season. Neon dress code, live DJs, signature cocktails, and the best views of the Manhattan skyline.', coordinator: 'Alex Martinez', phone: '+1 (646) 555-0321', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'City Marathon 2024', category: 'sports', date: futureDate(14), time: '07:00', location: 'Central Park, New York', description: '26.2 miles through the heart of the city. Open to runners of all levels. Prize money for top finishers in each age group.', coordinator: 'James Park', phone: '+1 (917) 555-0654', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Contemporary Art Expo', category: 'art', date: futureDate(20), time: '10:00', location: 'MOCA, Los Angeles', description: 'A curated exhibition featuring 80+ emerging and established artists from around the world. Live installations, interactive pieces, and guided tours.', coordinator: 'Sofia Reyes', phone: '+1 (310) 555-0987', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Street Food Festival', category: 'food', date: futureDate(6), time: '11:00', location: 'Grand Civic Park, Chicago', description: 'Sample dishes from 60+ local vendors spanning 20 countries. Live cooking demos, tasting competitions, and family-friendly activities all day.', coordinator: 'David Kim', phone: '+1 (312) 555-0147', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'AI & Machine Learning Conference', category: 'tech', date: futureDate(18), time: '08:30', location: 'Austin Convention Center', description: 'The premier AI event of the year. Keynotes from industry pioneers, workshops on LLMs, computer vision, and the future of human-AI collaboration.', coordinator: 'Rachel Thompson', phone: '+1 (512) 555-0258', image: null, createdAt: Date.now() },
+  { id: uid(), title: 'Pottery & Mindfulness Retreat', category: 'workshop', date: futureDate(25), time: '09:00', location: 'Zen Studio, Portland', description: 'Combine creative pottery with guided mindfulness meditation. A full-day retreat for 12 participants in a serene forest studio setting.', coordinator: 'Nina Patel', phone: '+1 (503) 555-0369', image: null, createdAt: Date.now() },
+];
+
+function uid() { return Math.random().toString(36).substr(2,9) + Date.now().toString(36); }
+function futureDate(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+}
+
+function loadEvents() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    events = saved ? JSON.parse(saved) : [...SAMPLE_EVENTS];
+  } catch { events = [...SAMPLE_EVENTS]; }
+}
+
+function saveEvents() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(events)); } catch {}
+}
+
+// ==================================================
+// NAVIGATION
+// ==================================================
+let currentPage_nav = 'home';
+function navigate(page) {
+  currentPage_nav = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('[id^="nav-"]').forEach(btn => btn.classList.remove('active'));
+  const navBtn = document.getElementById('nav-' + page);
+  if (navBtn) { navBtn.classList.add('active'); navBtn.setAttribute('aria-current','page'); }
+  document.querySelectorAll('[id^="nav-"]').forEach(btn => { if (btn.id !== 'nav-'+page) btn.removeAttribute('aria-current'); });
+  if (page === 'home') renderHome();
+  if (page === 'events') { currentPage = 1; renderEventsPage(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCategory(cat) {
+  const sel = document.getElementById('eventsCategoryFilter');
+  if (sel) sel.value = cat;
+  currentPage = 1;
+  renderEventsPage();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburgerBtn');
+  const open = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open.toString());
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').setAttribute('aria-expanded','false');
+}
+
+// ==================================================
+// THEME TOGGLE
+// ==================================================
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌞' : '🌙';
+  try { localStorage.setItem('eventify_theme', isDark ? 'light' : 'dark'); } catch {}
+}
+function loadTheme() {
+  try {
+    const t = localStorage.getItem('eventify_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '🌙' : '🌞';
+  } catch {}
+}
+
+// ==================================================
+// TOAST NOTIFICATIONS
+// ==================================================
+function showToast(msg, type = 'success', duration = 3200) {
+  const icons = { success: '✓', error: '✕', info: 'ℹ' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.setAttribute('role', 'status');
+  toast.innerHTML = `<span class="toast-icon" aria-hidden="true">${icons[type]}</span><span class="toast-text">${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 320);
+  }, duration);
+}
+
+// ==================================================
+// CATEGORY BADGE HTML
+// ==================================================
+function badgeHTML(cat) {
+  const label = cat === 'food' ? 'Food & Drink' : cat.charAt(0).toUpperCase() + cat.slice(1);
+  return `<span class="badge badge-${cat}" aria-label="Category: ${label}">${CATEGORY_EMOJIS[cat] || '📅'} ${label}</span>`;
+}
+
+function catBgClass(cat) { return `cat-${cat}`; }
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  try {
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+  } catch { return dateStr; }
+}
+
+function formatTime(timeStr) {
+  if (!timeStr) return '';
+  try {
+    const [h, m] = timeStr.split(':');
+    const hour = parseInt(h), ampm = hour >= 12 ? 'PM' : 'AM';
+    return `${hour % 12 || 12}:${m} ${ampm}`;
+  } catch { return timeStr; }
+}
+
+function getDateParts(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T00:00:00');
+    return { day: d.getDate(), month: d.toLocaleDateString('en-US', { month: 'short' }) };
+  } catch { return { day: '--', month: '---' }; }
+}
+
+function isUpcoming(dateStr) {
+  try { return new Date(dateStr + 'T00:00:00') >= new Date(new Date().toDateString()); } catch { return false; }
+}
+
+// ==================================================
+// SORT & FILTER
+// ==================================================
+function getFilteredSorted(search='', category='', sort='date-asc', dateFilter='') {
+  let list = [...events];
+  if (search) {
+    const q = search.toLowerCase();
+    list = list.filter(e =>
+      e.title.toLowerCase().includes(q) ||
+      (e.category && e.category.toLowerCase().includes(q)) ||
+      (e.location && e.location.toLowerCase().includes(q)) ||
+      (e.description && e.description.toLowerCase().includes(q)) ||
+      (e.date && e.date.includes(q))
+    );
+  }
+  if (category) list = list.filter(e => e.category === category);
+  if (dateFilter) list = list.filter(e => e.date === dateFilter);
+  list.sort((a, b) => {
+    if (sort === 'date-asc')  return (a.date+a.time).localeCompare(b.date+b.time);
+    if (sort === 'date-desc') return (b.date+b.time).localeCompare(a.date+a.time);
+    if (sort === 'name-asc')  return a.title.localeCompare(b.title);
+    if (sort === 'name-desc') return b.title.localeCompare(a.title);
+    return 0;
+  });
+  return list;
+}
+
+// ==================================================
+// EVENT CARD HTML
+// ==================================================
+function eventCardHTML(event, listView=false) {
+  const parts = getDateParts(event.date);
+  const catClass = catBgClass(event.category || 'conference');
+  const emoji = CATEGORY_EMOJIS[event.category] || '📅';
+  const imagePart = event.image
+    ? `<img src="${event.image}" class="card-image" alt="${escHtml(event.title)} event image" loading="lazy" />`
+    : `<div class="card-image-placeholder ${catClass}" aria-hidden="true">${emoji}</div>`;
+
+  return `
+  <article class="event-card slide-up" tabindex="0"
+    role="article" aria-label="Event: ${escHtml(event.title)}"
+    onclick="openDetailModal('${event.id}')"
+    onkeydown="if(event.key==='Enter'||event.key===' '){openDetailModal('${event.id}');event.preventDefault();}">
+    ${imagePart}
+    <div class="card-body">
+      <div class="card-meta">
+        ${badgeHTML(event.category || 'conference')}
+        <div class="date-chip" aria-label="Date: ${formatDate(event.date)}">
+          <span class="date-chip-day">${parts.day}</span>
+          <span class="date-chip-month">${parts.month}</span>
+        </div>
+      </div>
+      <h3 class="card-title">${escHtml(event.title)}</h3>
+      <p class="card-location" aria-label="Location: ${escHtml(event.location)}">
+        📍 ${escHtml(event.location)}
+      </p>
+      <p class="card-description">${escHtml(event.description)}</p>
+      <div class="card-footer">
+        <span class="card-date" aria-label="Time: ${formatTime(event.time)}">
+          🕐 ${formatTime(event.time)}
+        </span>
+        <div class="card-actions" role="group" aria-label="Event actions">
+          <button class="btn-icon" title="Edit event" aria-label="Edit ${escHtml(event.title)}"
+            onclick="event.stopPropagation();openEditModal('${event.id}')">✏️</button>
+          <button class="btn-icon danger" title="Delete event" aria-label="Delete ${escHtml(event.title)}"
+            onclick="event.stopPropagation();openDeleteConfirm('${event.id}')">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ==================================================
+// HOME PAGE RENDER
+// ==================================================
+function renderHome() {
+  updateStats();
+  renderFeatured();
+  renderCategoryPills();
+  renderCategoryEvents('');
+}
+
+function updateStats() {
+  const upcoming = events.filter(e => isUpcoming(e.date)).length;
+  animateCount('statEvents', events.length);
+  animateCount('statUpcoming', upcoming);
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = 0, step = Math.ceil(target / 20), interval;
+  interval = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if (start >= target) clearInterval(interval);
+  }, 40);
+}
+
+function renderFeatured() {
+  const upcoming = events.filter(e => isUpcoming(e.date))
+    .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time))
+    .slice(0, 4);
+  const grid = document.getElementById('featuredGrid');
+  if (!grid) return;
+  if (!upcoming.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><h3 class="empty-title">No upcoming events</h3><p class="empty-sub">Add your first event to get started!</p><button class="btn-primary" style="margin-top:8px" onclick="openAddModal()">+ Add Event</button></div>`;
+    return;
+  }
+  const [main, ...rest] = upcoming;
+  const catClass = catBgClass(main.category || 'conference');
+  const emoji = CATEGORY_EMOJIS[main.category] || '📅';
+  const mainImage = main.image
+    ? `<img src="${main.image}" style="width:100%;height:220px;object-fit:cover;display:block" alt="${escHtml(main.title)}" loading="lazy" />`
+    : `<div class="featured-large-image ${catClass}" aria-hidden="true">${emoji}</div>`;
+
+  const smallCards = rest.map(e => {
+    const sc = catBgClass(e.category || 'conference');
+    const em = CATEGORY_EMOJIS[e.category] || '📅';
+    return `
+    <div class="featured-small" tabindex="0" role="button" aria-label="Event: ${escHtml(e.title)}"
+      onclick="openDetailModal('${e.id}')"
+      onkeydown="if(event.key==='Enter'){openDetailModal('${e.id}');}">
+      <div class="featured-small-icon ${sc}" aria-hidden="true">${e.image ? `<img src="${e.image}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" alt="" />` : em}</div>
+      <div class="featured-small-info">
+        <div class="featured-small-title">${escHtml(e.title)}</div>
+        <div class="featured-small-meta">📍 ${escHtml(e.location)} &nbsp;·&nbsp; ${formatDate(e.date)}</div>
+        ${badgeHTML(e.category || 'conference')}
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.innerHTML = `
+  <div class="featured-grid">
+    <div class="featured-large" tabindex="0" role="button" aria-label="Featured event: ${escHtml(main.title)}"
+      onclick="openDetailModal('${main.id}')"
+      onkeydown="if(event.key==='Enter'){openDetailModal('${main.id}');}">
+      ${mainImage}
+      <div class="featured-large-body">
+        ${badgeHTML(main.category || 'conference')}
+        <h3 class="card-title" style="font-size:1.35rem;margin:10px 0 6px">${escHtml(main.title)}</h3>
+        <p class="card-location">📍 ${escHtml(main.location)}</p>
+        <p class="card-date" style="margin-top:6px">📅 ${formatDate(main.date)} &nbsp;·&nbsp; 🕐 ${formatTime(main.time)}</p>
+      </div>
+    </div>
+    <div class="featured-small-stack">${smallCards || '<div class="empty-state" style="padding:40px"><div class="empty-icon">🌟</div><p class="empty-sub">More events coming soon</p></div>'}</div>
+  </div>`;
+}
+
+function renderCategoryPills() {
+  const cats = ['conference','workshop','party','music','sports','art','food','tech'];
+  const row = document.getElementById('categoryRow');
+  if (!row) return;
+  const counts = {};
+  events.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
+  row.innerHTML = `<button class="category-pill active" id="cpill-all" onclick="renderCategoryEvents('')" aria-label="All categories" role="listitem">🌟 All <span style="opacity:.6">(${events.length})</span></button>` +
+    cats.map(c => `<button class="category-pill" id="cpill-${c}" onclick="renderCategoryEvents('${c}')" aria-label="${c} category (${counts[c]||0} events)" role="listitem">${CATEGORY_EMOJIS[c]} ${c.charAt(0).toUpperCase()+c.slice(1)} <span style="opacity:.6">(${counts[c]||0})</span></button>`).join('');
+}
+
+function renderCategoryEvents(cat) {
+  activeCategoryFilter = cat;
+  document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+  const pill = document.getElementById(cat ? `cpill-${cat}` : 'cpill-all');
+  if (pill) pill.classList.add('active');
+  const filtered = cat ? events.filter(e => e.category === cat) : events.slice(0, 6);
+  const grid = document.getElementById('categoryEvents');
+  const emptyDiv = document.getElementById('categoryEmpty');
+  if (!grid) return;
+  if (!filtered.length) {
+    grid.innerHTML = '';
+    if (emptyDiv) emptyDiv.innerHTML = `<div class="empty-state"><div class="empty-icon">${CATEGORY_EMOJIS[cat]||'📅'}</div><h3 class="empty-title">No events in this category</h3><button class="btn-primary" style="margin-top:8px" onclick="openAddModal()">+ Add Event</button></div>`;
+    return;
+  }
+  if (emptyDiv) emptyDiv.innerHTML = '';
+  grid.innerHTML = filtered.slice(0,6).map(e => eventCardHTML(e)).join('');
+}
+
+function handleHomeSearch() {
+  const q = document.getElementById('homeSearch').value;
+  const cat = document.getElementById('homeCategoryFilter').value;
+  const sort = document.getElementById('homeSortFilter').value;
+  const resultsDiv = document.getElementById('homeSearchResults');
+  const featuredDiv = document.getElementById('homeFeatured');
+  if (!q && !cat) {
+    resultsDiv.style.display = 'none';
+    featuredDiv.style.display = '';
+    return;
+  }
+  resultsDiv.style.display = '';
+  featuredDiv.style.display = 'none';
+  const filtered = getFilteredSorted(q, cat, sort);
+  document.getElementById('searchCount').textContent = `${filtered.length} result${filtered.length!==1?'s':''}`;
+  const grid = document.getElementById('homeSearchGrid');
+  const emptyDiv = document.getElementById('homeSearchEmpty');
+  if (!filtered.length) {
+    grid.innerHTML = '';
+    emptyDiv.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><h3 class="empty-title">No events found</h3><p class="empty-sub">Try adjusting your search or <button onclick="openAddModal()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:.9rem;padding:0">add a new event</button>.</p></div>`;
+  } else {
+    emptyDiv.innerHTML = '';
+    grid.innerHTML = filtered.map(e => eventCardHTML(e)).join('');
+  }
+}
+
+// ==================================================
+// EVENTS PAGE RENDER
+// ==================================================
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnGrid').classList.toggle('active', v==='grid');
+  document.getElementById('btnList').classList.toggle('active', v==='list');
+  renderEventsPage();
+}
+
+function renderEventsPage() {
+  const search = document.getElementById('eventsSearch')?.value || '';
+  const cat = document.getElementById('eventsCategoryFilter')?.value || '';
+  const sort = document.getElementById('eventsSortFilter')?.value || 'date-asc';
+  const dateF = document.getElementById('eventsDateFilter')?.value || '';
+  const filtered = getFilteredSorted(search, cat, sort, dateF);
+  const total = filtered.length;
+  const totalPages = Math.ceil(total / EVENTS_PER_PAGE);
+  if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+  const paginated = filtered.slice((currentPage-1)*EVENTS_PER_PAGE, currentPage*EVENTS_PER_PAGE);
+
+  document.getElementById('eventsCount').textContent = `${total} event${total!==1?'s':''} found`;
+  const grid = document.getElementById('eventsGrid');
+  const emptyDiv = document.getElementById('eventsEmpty');
+  grid.className = `events-grid ${currentView === 'list' ? 'list-view' : ''}`;
+
+  if (!paginated.length) {
+    grid.innerHTML = '';
+    emptyDiv.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><h3 class="empty-title">No events found</h3><p class="empty-sub">Try a different search or <button onclick="openAddModal()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit;font-size:.9rem;padding:0">create an event</button>.</p></div>`;
+  } else {
+    emptyDiv.innerHTML = '';
+    grid.innerHTML = paginated.map(e => eventCardHTML(e, currentView==='list')).join('');
+  }
+  renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+  const pg = document.getElementById('eventsPagination');
+  if (!pg || totalPages <= 1) { if(pg) pg.innerHTML=''; return; }
+  let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" aria-label="Previous page" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let i = 1; i <= totalPages; i++) {
+    if (totalPages > 7 && Math.abs(i - currentPage) > 2 && i !== 1 && i !== totalPages) {
+      if (i === 2 || i === totalPages-1) html += `<span class="page-btn" style="border:none;background:none;color:var(--text-muted)">…</span>`;
+      continue;
+    }
+    html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})" aria-label="Page ${i}" aria-current="${i===currentPage?'page':'false'}">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" aria-label="Next page" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  pg.innerHTML = html;
+}
+
+function goPage(page) {
+  currentPage = page;
+  renderEventsPage();
+  document.getElementById('page-events').scrollTo({ top: 0 });
+  window.scrollTo({ top: 68, behavior: 'smooth' });
+}
+
+// ==================================================
+// MODAL: ADD / EDIT
+// ==================================================
+function openAddModal() {
+  editingId = null;
+  imageDataUrl = null;
+  document.getElementById('modalTitle').textContent = 'Add New Event';
+  document.getElementById('btnSaveText').textContent = 'Save Event';
+  document.getElementById('eventForm').reset();
+  document.getElementById('imagePreview').style.display = 'none';
+  document.getElementById('uploadPlaceholder').style.display = '';
+  document.getElementById('descCount').textContent = '0 / 1000 characters';
+  clearErrors();
+  // Set min date to today
+  document.getElementById('fieldDate').min = new Date().toISOString().split('T')[0];
+  openModal('modalOverlay');
+  setTimeout(() => document.getElementById('fieldTitle').focus(), 100);
+}
+
+function openEditModal(id) {
+  const ev = events.find(e => e.id === id);
+  if (!ev) return;
+  editingId = id;
+  imageDataUrl = ev.image || null;
+  document.getElementById('modalTitle').textContent = 'Edit Event';
+  document.getElementById('btnSaveText').textContent = 'Update Event';
+  document.getElementById('fieldTitle').value = ev.title || '';
+  document.getElementById('fieldCategory').value = ev.category || '';
+  document.getElementById('fieldLocation').value = ev.location || '';
+  document.getElementById('fieldCoordinator').value = ev.coordinator || '';
+  document.getElementById('fieldPhone').value = ev.phone || '';
+  document.getElementById('fieldDate').value = ev.date || '';
+  document.getElementById('fieldTime').value = ev.time || '';
+  document.getElementById('fieldDescription').value = ev.description || '';
+  document.getElementById('descCount').textContent = `${(ev.description||'').length} / 1000 characters`;
+  // image preview
+  if (ev.image) {
+    document.getElementById('imagePreview').src = ev.image;
+    document.getElementById('imagePreview').style.display = 'block';
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+  } else {
+    document.getElementById('imagePreview').style.display = 'none';
+    document.getElementById('uploadPlaceholder').style.display = '';
+  }
+  clearErrors();
+  document.getElementById('fieldDate').min = '';
+  closeDetailModal();
+  openModal('modalOverlay');
+  setTimeout(() => document.getElementById('fieldTitle').focus(), 100);
+}
+
+function handleImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showToast('Image must be under 5MB', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    imageDataUrl = e.target.result;
+    document.getElementById('imagePreview').src = imageDataUrl;
+    document.getElementById('imagePreview').style.display = 'block';
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearErrors() {
+  ['Title','Category','Location','Coordinator','Phone','Date','Time','Description'].forEach(f => {
+    const err = document.getElementById('err'+f);
+    const ctrl = document.getElementById('field'+f);
+    if (err) err.style.display = 'none';
+    if (ctrl) ctrl.classList.remove('error');
+  });
+}
+
+function validateForm() {
+  clearErrors();
+  let valid = true;
+  const rules = [
+    { field: 'Title', msg: '⚠ Title is required' },
+    { field: 'Category', msg: '⚠ Category is required' },
+    { field: 'Location', msg: '⚠ Location is required' },
+    { field: 'Coordinator', msg: '⚠ Coordinator name is required' },
+    { field: 'Phone', msg: '⚠ Phone number is required' },
+    { field: 'Time', msg: '⚠ Time is required' },
+    { field: 'Description', msg: '⚠ Description is required' },
+  ];
+  rules.forEach(({field, msg}) => {
+    const val = document.getElementById('field'+field).value.trim();
+    if (!val) {
+      document.getElementById('err'+field).style.display = 'flex';
+      document.getElementById('err'+field).textContent = msg;
+      document.getElementById('field'+field).classList.add('error');
+      valid = false;
+    }
+  });
+  // Date validation
+  const dateVal = document.getElementById('fieldDate').value;
+  if (!dateVal) {
+    document.getElementById('errDate').style.display = 'flex';
+    document.getElementById('errDate').textContent = '⚠ Date is required';
+    document.getElementById('fieldDate').classList.add('error');
+    valid = false;
+  } else if (!editingId) {
+    const today = new Date().toISOString().split('T')[0];
+    if (dateVal < today) {
+      document.getElementById('errDate').style.display = 'flex';
+      document.getElementById('errDate').textContent = '⚠ Date must be today or in the future';
+      document.getElementById('fieldDate').classList.add('error');
+      valid = false;
+    }
+  }
+  return valid;
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+  if (!validateForm()) {
+    // Focus first error
+    const firstErr = document.querySelector('.form-control.error');
+    if (firstErr) firstErr.focus();
+    return;
+  }
+  const btn = document.getElementById('btnSave');
+  btn.disabled = true;
+  document.getElementById('btnSaveIcon').textContent = '⏳';
+  setTimeout(() => {
+    saveEvent();
+    btn.disabled = false;
+    document.getElementById('btnSaveIcon').textContent = '✓';
+  }, 600);
+}
+
+function saveEvent() {
+  const data = {
+    title: document.getElementById('fieldTitle').value.trim(),
+    category: document.getElementById('fieldCategory').value,
+    location: document.getElementById('fieldLocation').value.trim(),
+    coordinator: document.getElementById('fieldCoordinator').value.trim(),
+    phone: document.getElementById('fieldPhone').value.trim(),
+    date: document.getElementById('fieldDate').value,
+    time: document.getElementById('fieldTime').value,
+    description: document.getElementById('fieldDescription').value.trim(),
+    image: imageDataUrl || null,
+  };
+  if (editingId) {
+    const idx = events.findIndex(e => e.id === editingId);
+    if (idx !== -1) events[idx] = { ...events[idx], ...data };
+    showToast('Event updated successfully!', 'success');
+  } else {
+    events.unshift({ id: uid(), ...data, createdAt: Date.now() });
+    showToast('Event created successfully!', 'success');
+  }
+  saveEvents();
+  closeModal();
+  if (currentPage_nav === 'home') renderHome();
+  if (currentPage_nav === 'events') renderEventsPage();
+}
+
+// ==================================================
+// MODAL: EVENT DETAIL
+// ==================================================
+function openDetailModal(id) {
+  const ev = events.find(e => e.id === id);
+  if (!ev) return;
+  const catClass = catBgClass(ev.category || 'conference');
+  const emoji = CATEGORY_EMOJIS[ev.category] || '📅';
+  const imgWrap = document.getElementById('detailImageWrap');
+  imgWrap.innerHTML = ev.image
+    ? `<img src="${ev.image}" class="detail-image" alt="${escHtml(ev.title)}" />`
+    : `<div class="detail-image-placeholder ${catClass}" aria-hidden="true">${emoji}</div>`;
+  document.getElementById('detailBody').innerHTML = `
+    <h2 id="detailTitle" class="card-title" style="font-size:1.6rem;margin-bottom:14px">${escHtml(ev.title)}</h2>
+    ${badgeHTML(ev.category || 'conference')}
+    <div class="detail-meta-row" style="margin-top:16px">
+      <div class="detail-meta-item">📅 <span><strong>${formatDate(ev.date)}</strong></span></div>
+      <div class="detail-meta-item">🕐 <span><strong>${formatTime(ev.time)}</strong></span></div>
+      <div class="detail-meta-item">📍 <span><strong>${escHtml(ev.location)}</strong></span></div>
+    </div>
+    <div class="detail-meta-row" style="margin-top:12px">
+      <div class="detail-meta-item">👤 <span><strong>${escHtml(ev.coordinator || 'N/A')}</strong></span></div>
+      <div class="detail-meta-item">📞 <span><strong><a href="tel:${escHtml(ev.phone || '')}" style="color:var(--accent);text-decoration:none">${escHtml(ev.phone || 'N/A')}</a></strong></span></div>
+    </div>
+    <p class="detail-description">${escHtml(ev.description)}</p>
+    <div class="detail-actions">
+      <button class="btn-edit" onclick="openEditModal('${ev.id}')" aria-label="Edit event">✏️ Edit Event</button>
+      <button class="btn-delete" onclick="openDeleteConfirm('${ev.id}')" aria-label="Delete event">🗑️ Delete</button>
+    </div>`;
+  openModal('detailOverlay');
+}
+
+// ==================================================
+// MODAL: DELETE CONFIRM
+// ==================================================
+function openDeleteConfirm(id) {
+  deletingId = id;
+  openModal('confirmOverlay');
+  setTimeout(() => document.getElementById('btnConfirmDelete').focus(), 100);
+}
+
+function confirmDeleteEvent() {
+  if (!deletingId) return;
+  events = events.filter(e => e.id !== deletingId);
+  saveEvents();
+  showToast('Event deleted.', 'info');
+  closeConfirmModal();
+  closeDetailModal();
+  if (currentPage_nav === 'home') renderHome();
+  if (currentPage_nav === 'events') renderEventsPage();
+  deletingId = null;
+}
+
+// ==================================================
+// MODAL OPEN / CLOSE HELPERS
+// ==================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  imageDataUrl = null;
+}
+function closeDetailModal() {
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeConfirmModal() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+function handleDetailOverlayClick(e) { if (e.target === document.getElementById('detailOverlay')) closeDetailModal(); }
+function handleConfirmOverlayClick(e) { if (e.target === document.getElementById('confirmOverlay')) closeConfirmModal(); }
+
+// Keyboard: Escape closes modals
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeModal(); closeDetailModal(); closeConfirmModal(); closeMobileMenu();
+});
+
+// ==================================================
+// FILE UPLOAD KEYBOARD
+// ==================================================
+document.getElementById('fileUploadZone').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    document.getElementById('fieldImage').click();
+  }
+});
+
+// ==================================================
+// DESCRIPTION CHARACTER COUNTER
+// ==================================================
+document.getElementById('fieldDescription').addEventListener('input', function() {
+  document.getElementById('descCount').textContent = `${this.value.length} / 1000 characters`;
+});
+
+// ==================================================
+// INIT
+// ==================================================
+function init() {
+  loadTheme();
+  loadEvents();
+  renderHome();
+}
+
+init();
+</script>
+</body>
+</html>
